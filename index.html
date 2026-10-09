@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi Class XII.D - SMAN 1 Tarumajaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f6ff',
+                            100: '#e0edff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            gold: '#fbbf24'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased bg-[#0b0f19] text-slate-100 selection:bg-blue-500 selection:text-white">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between md:justify-center relative h-20">
+                 <div class="flex items-center space-x-3 md:absolute md:left-4">
+                    <img src="https://files.catbox.moe/39rhp5.png" alt="Logo XII.D" class="w-16 h-16 object-contain drop-shadow-md">
+                    <div>
+                        <span class="font-extrabold text-xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">XII.D</span>
+                        <span class="block text-[10px] text-blue-400 font-semibold tracking-widest uppercase">SMAN 1 Tarumajaya</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-2 border border-white/10 rounded-full px-6 py-2 bg-white/5 backdrop-blur-md shadow-lg">
+                    <a href="#hero" class="px-5 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Beranda</a>
+                    <a href="#struktur" class="px-5 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Struktur</a>
+                    <a href="#jadwal" class="px-5 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Jadwal</a>
+                    <a href="#siswa" class="px-5 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Siswa</a>
+                    <a href="#galeri" class="px-5 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Momen</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg bg-white/5 text-slate-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10 px-4 pt-4 pb-6 space-y-2 text-center">
+            <a href="#hero" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Beranda</a>
+            <a href="#struktur" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Struktur</a>
+            <a href="#jadwal" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Jadwal & Piket</a>
+            <a href="#siswa" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Daftar Siswa</a>
+            <a href="#galeri" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Momen Galeri</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://files.catbox.moe/z6kh2z.jpg" 
+                 alt="Foto Sekelas XII.D" 
+                 class="w-full h-full object-cover object-[center_100%] filter brightness-[0.35] contrast-125 scale-105 animate-pulse duration-[10000ms]">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b0f19] via-transparent to-[#0b0f19]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-blue-500/30 text-blue-300 text-xs sm:text-sm font-medium mb-6 animate-bounce">
+                <i data-lucide="clock" class="w-4 h-4 text-blue-400"></i>
+                <span id="realtime-clock">Memuat Waktu...</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-6 leading-tight">
+                WELCOME TO <br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300 glow-effect">
+                    CLASS XII.D
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-light leading-relaxed mb-10">
+                Selamat datang di ruang digital resmi kelas XII.D SMAN 1 Tarumajaya. Tempat berkumpulnya kebersamaan, kenangan, kekompakan, dan kreativitas kita bersama menuju masa depan yang cerah.
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="glass-card p-4 rounded-2xl border border-white/10 text-center hover:border-blue-500/50 transition-all">
+                    <div class="text-2xl font-bold text-blue-400 mb-1" id="total-siswa-count">36</div>
+                    <div class="text-xs text-slate-400 font-medium">Siswa - Siswi</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-white/10 text-center hover:border-blue-500/50 transition-all">
+                    <div class="text-2xl font-bold text-amber-400 mb-1">12</div>
+                    <div class="text-xs text-slate-400 font-medium">Mata Pelajaran</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-white/10 text-center hover:border-blue-500/50 transition-all">
+                    <div class="text-2xl font-bold text-emerald-400 mb-1">100%</div>
+                    <div class="text-xs text-slate-400 font-medium">Kekompakan</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl border border-white/10 text-center hover:border-blue-500/50 transition-all">
+                    <div class="text-2xl font-bold text-purple-400 mb-1">2027</div>
+                    <div class="text-xs text-slate-400 font-medium">Tahun Kelulusan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="struktur" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-2">Kepemimpinan Kelas</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Struktur Organisasi XII.D</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-amber-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="space-y-12">
+                <div class="flex justify-center">
+                    <div class="glass-card p-6 rounded-3xl border border-amber-500/40 w-full max-w-sm text-center relative glow-effect group hover:-translate-y-1 transition-all">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-amber-500/20 border border-amber-500/50 text-amber-300 rounded-full text-xs font-semibold uppercase tracking-wider">
+                            Wali Kelas
+                        </div>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-24 h-24 rounded-full mx-auto my-4 object-cover border-2 border-amber-400 shadow-lg" alt="Wali Kelas">
+                        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Wahyu Nurhakim, S.Pd</h3>
+                        <p class="text-xs text-slate-400">Pembimbing Kelas</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                    <div class="glass-card p-5 rounded-2xl border border-blue-500/30 text-center relative hover:border-blue-400 transition-all">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold uppercase">Ketua Kelas</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-20 h-20 rounded-full mx-auto my-3 object-cover border-2 border-blue-500" alt="Ketua Kelas">
+                        <h4 class="font-bold text-white">Izham</h4>
+                        <p class="text-xs text-slate-400">Izham Hafizd Karami</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-blue-500/30 text-center relative hover:border-blue-400 transition-all">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold uppercase">Wakil Ketua Kelas</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-20 h-20 rounded-full mx-auto my-3 object-cover border-2 border-blue-500" alt="Wakil Ketua Kelas">
+                        <h4 class="font-bold text-white">Lutfiana</h4>
+                        <p class="text-xs text-slate-400">Lutfiana Fauziah</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card p-5 rounded-2xl border border-emerald-500/20 text-center hover:border-emerald-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full text-[11px] font-semibold">Bendahara 1</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-emerald-400" alt="Bendahara 1">
+                        <h5 class="font-semibold text-sm text-white">Yusuf</h5>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-emerald-500/20 text-center hover:border-emerald-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full text-[11px] font-semibold">Bendahara 2</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-emerald-400" alt="Bendahara 2">
+                        <h5 class="font-semibold text-sm text-white">Rasyah</h5>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-purple-500/20 text-center hover:border-purple-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-purple-500/20 text-purple-300 rounded-full text-[11px] font-semibold">Sekretaris 1</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-purple-400" alt="Sekretaris 1">
+                        <h5 class="font-semibold text-sm text-white">Fanny</h5>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-purple-500/20 text-center hover:border-purple-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-purple-500/20 text-purple-300 rounded-full text-[11px] font-semibold">Sekretaris 2</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-purple-400" alt="Sekretaris 2">
+                        <h5 class="font-semibold text-sm text-white">Dillah</h5>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card p-5 rounded-2xl border border-cyan-500/20 text-center hover:border-cyan-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-cyan-500/20 text-cyan-300 rounded-full text-[11px] font-semibold">Kebersihan 1</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-cyan-400" alt="Kebersihan 1">
+                        <h5 class="font-semibold text-sm text-white">Hanan</h5>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-cyan-500/20 text-center hover:border-cyan-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-cyan-500/20 text-cyan-300 rounded-full text-[11px] font-semibold">Kebersihan 2</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-cyan-400" alt="Kebersihan 2">
+                        <h5 class="font-semibold text-sm text-white">Faaza</h5>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-rose-500/20 text-center hover:border-rose-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-rose-500/20 text-rose-300 rounded-full text-[11px] font-semibold">Keamanan 1</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-rose-400" alt="Keamanan 1">
+                        <h5 class="font-semibold text-sm text-white">Yuda</h5>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-rose-500/20 text-center hover:border-rose-500/50 transition-all">
+                        <span class="px-2.5 py-0.5 bg-rose-500/20 text-rose-300 rounded-full text-[11px] font-semibold">Keamanan 2</span>
+                        <img src="https://files.catbox.moe/wsaauh.png" class="w-16 h-16 rounded-full mx-auto my-3 object-cover border border-rose-400" alt="Keamanan 2">
+                        <h5 class="font-semibold text-sm text-white">Mario</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jadwal" class="py-24 bg-slate-900/40 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-2">Akademik & Kebersihan</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Mata Pelajaran & Jadwal Piket</p>
+                <p class="text-sm text-slate-400 mt-2">Terintegrasi otomatis dengan sistem penanggalan hari ini</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-amber-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center items-center gap-3 mb-10 w-full" id="day-tabs">
+                <button onclick="switchDay('Senin')" id="tab-Senin" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 glass-card text-slate-300 hover:text-white">
+                    <span>Senin</span>
+                    <span id="badge-Senin" class="hidden px-2 py-0.5 text-[10px] bg-blue-500 text-white rounded-full">Hari Ini</span>
+                </button>
+                <button onclick="switchDay('Selasa')" id="tab-Selasa" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 glass-card text-slate-300 hover:text-white">
+                    <span>Selasa</span>
+                    <span id="badge-Selasa" class="hidden px-2 py-0.5 text-[10px] bg-blue-500 text-white rounded-full">Hari Ini</span>
+                </button>
+                <button onclick="switchDay('Rabu')" id="tab-Rabu" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 glass-card text-slate-300 hover:text-white">
+                    <span>Rabu</span>
+                    <span id="badge-Rabu" class="hidden px-2 py-0.5 text-[10px] bg-blue-500 text-white rounded-full">Hari Ini</span>
+                </button>
+                <button onclick="switchDay('Kamis')" id="tab-Kamis" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 glass-card text-slate-300 hover:text-white">
+                    <span>Kamis</span>
+                    <span id="badge-Kamis" class="hidden px-2 py-0.5 text-[10px] bg-blue-500 text-white rounded-full">Hari Ini</span>
+                </button>
+                <button onclick="switchDay('Jumat')" id="tab-Jumat" class="px-6 py-3 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 glass-card text-slate-300 hover:text-white">
+                    <span>Jumat</span>
+                    <span id="badge-Jumat" class="hidden px-2 py-0.5 text-[10px] bg-blue-500 text-white rounded-full">Hari Ini</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 glass-card p-6 sm:p-8 rounded-3xl border border-white/10">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 bg-blue-500/20 text-blue-400 rounded-xl">
+                                <i data-lucide="book-open" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Mata Pelajaran</h3>
+                                <p class="text-xs text-slate-400">Jadwal KBM SMAN 1 Tarumajaya</p>
+                            </div>
+                        </div>
+                        <span id="current-day-title" class="text-sm font-semibold text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Senin</span>
+                    </div>
+                    <div id="mapel-list" class="space-y-3"></div>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/10">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+                        <div class="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Petugas Piket</h3>
+                            <p class="text-xs text-slate-400">Jadwal Kebersihan Kelas</p>
+                        </div>
+                    </div>
+                    <div id="piket-list" class="space-y-2.5"></div>
+                    <div class="mt-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-amber-200/80 leading-relaxed">
+                            Petugas piket wajib melaksanakan tugas pembersihan kelas setelah jam pelajaran terakhir selesai.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 glass-card p-6 rounded-3xl border border-white/10">
+                <h4 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4 text-blue-400"></i>
+                    <span>Daftar Guru Pengajar Kelas XII.D</span>
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs" id="guru-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="siswa" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-2">Anggota Kelas</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Daftar Siswa XII.D</p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                    <div class="relative w-full sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="search-student" oninput="filterStudents()" placeholder="Cari nama siswa..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <select id="gender-filter" onchange="filterStudents()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 text-sm focus:outline-none focus:border-blue-500">
+                        <option value="ALL">Semua Gender</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="student-grid"></div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-24 bg-slate-900/40 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-2">Kenangan Bersama</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Galeri Momen Kelas</p>
+                <p class="text-sm text-slate-400 mt-1">Dokumentasi kebersamaan dan keseruan XII.D</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-amber-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-[#070a12] py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/10">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start space-x-3 mb-2">
+                        <img src="https://files.catbox.moe/39rhp5.png" alt="Logo XII.D" class="w-12 h-12 object-contain">
+                        <span class="font-bold text-lg text-white tracking-wide">CLASS XII.D</span>
+                    </div>
+                    <p class="text-xs text-slate-400 max-w-sm">
+                        Ruang memori & informasi terpadu siswa-siswi XII.D SMAN 1 Tarumajaya. Tetap solid dan kompak selalu!
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.instagram.com/damzzz_54" target="_blank" title="DEVELOPER" class="p-3 rounded-full glass-card hover:border-pink-500/50 hover:text-pink-400 transition-all text-slate-300 flex items-center justify-center w-11 h-11">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://www.instagram.com/nurhakimwahyu" target="_blank" title="WALI KELAS" class="p-3 rounded-full glass-card hover:border-pink-500/50 hover:text-pink-400 transition-all text-slate-300 flex items-center justify-center w-11 h-11">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://www.instagram.com/brilliant7_jonk" target="_blank" title="MY FRIEND" class="p-3 rounded-full glass-card hover:border-pink-500/50 hover:text-pink-400 transition-all text-slate-300 flex items-center justify-center w-11 h-11">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@damz5790" target="_blank" title="TikTok" class="p-3 rounded-full glass-card hover:border-cyan-500/50 hover:text-cyan-400 transition-all text-slate-300 flex items-center justify-center w-11 h-11">
+                        <i class="fa-brands fa-tiktok text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center">
+                <p class="text-xs text-slate-500 font-medium tracking-wider uppercase">&copy; Dibuat Oleh Siswa XII.D</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="preview-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-lg hidden" onclick="closePreviewModal()">
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closePreviewModal()" class="absolute -top-12 right-0 text-white/80 hover:text-white">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <img id="preview-image" src="" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl" alt="Preview Foto">
+            <p id="preview-caption" class="text-center text-white text-lg font-medium mt-4"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
