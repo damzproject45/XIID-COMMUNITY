@@ -1,7 +1,17 @@
 lucide.createIcons();
 
-// ID RECORD MYJSON (Ubah sesuai dengan ID Record milikmu dari myjson.online)
-const MYJSON_RECORD_ID = '4c29bfdb-467b-4969-b3a5-f2fbe509e252';
+// KONFIGURASI SUPABASE (Terintegrasi)
+const SUPABASE_URL = 'https://mhnvkdkndwlirdmmtkfm.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1obnZrZGtuZHdsaXJkbW10a2ZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1NTI5MzksImV4cCI6MjEwNzEyODkzOX0.lEoFrTtJ5LzRV2fELS4K-29PYPzzu5bw7JDFq35SWb0';
+
+let supabaseClient = null;
+try {
+    if (window.supabase) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+} catch (e) {
+    console.warn('Gagal inisialisasi Supabase:', e);
+}
 
 // NAVIGASI MOBILE
 const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -129,7 +139,9 @@ let activeDay = 'Senin';
 function initScheduleDay() {
     const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const today = days[new Date().getDay()];
-    if (jadwalMapel[today]) {
+    
+    // Set tab aktif berdasarkan hari di HP/perangkat
+    if (['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'].includes(today)) {
         activeDay = today;
         const badge = document.getElementById(`badge-${today}`);
         if (badge) badge.classList.remove('hidden');
@@ -139,7 +151,7 @@ function initScheduleDay() {
 
 function switchDay(day) {
     activeDay = day;
-    const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+    const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
     days.forEach(d => {
         const btn = document.getElementById(`tab-${d}`);
         if (btn) {
@@ -150,45 +162,58 @@ function switchDay(day) {
             }
         }
     });
-    
+
+    const jadwalContainer = document.getElementById('jadwal-container');
+    const liburContainer = document.getElementById('libur-container');
     const dayTitle = document.getElementById('current-day-title');
-    if (dayTitle) dayTitle.innerText = day;
-    
-    const mapelContainer = document.getElementById('mapel-list');
-    if (mapelContainer && jadwalMapel[day]) {
-        mapelContainer.innerHTML = '';
-        jadwalMapel[day].forEach(item => {
-            const namaGuru = guruMap[item.guruKode] || "Guru Pengajar";
-            mapelContainer.innerHTML += `
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/10 transition-all">
-                    <div class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0">
-                            ${item.guruKode}
-                        </span>
-                        <div>
-                            <h4 class="font-semibold text-white text-sm">${item.mapel}</h4>
-                            <p class="text-xs text-slate-400">${namaGuru}</p>
+
+    // Jika Hari Sabtu atau Minggu -> Tampilkan "LIBUR BOS"
+    if (day === 'Sabtu' || day === 'Minggu') {
+        if (jadwalContainer) jadwalContainer.classList.add('hidden');
+        if (liburContainer) liburContainer.classList.remove('hidden');
+    } else {
+        // Jika Hari Kerja (Senin - Jumat) -> Tampilkan Mapel dan Piket
+        if (liburContainer) liburContainer.classList.add('hidden');
+        if (jadwalContainer) jadwalContainer.classList.remove('hidden');
+        
+        if (dayTitle) dayTitle.innerText = day;
+        
+        const mapelContainer = document.getElementById('mapel-list');
+        if (mapelContainer && jadwalMapel[day]) {
+            mapelContainer.innerHTML = '';
+            jadwalMapel[day].forEach(item => {
+                const namaGuru = guruMap[item.guruKode] || "Guru Pengajar";
+                mapelContainer.innerHTML += `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/10 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0">
+                                ${item.guruKode}
+                            </span>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">${item.mapel}</h4>
+                                <p class="text-xs text-slate-400">${namaGuru}</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium bg-slate-800/80 px-3 py-1.5 rounded-lg border border-white/5 self-start sm:self-auto">
+                            ${item.jam}
                         </div>
                     </div>
-                    <div class="text-xs text-slate-300 font-medium bg-slate-800/80 px-3 py-1.5 rounded-lg border border-white/5 self-start sm:self-auto">
-                        ${item.jam}
-                    </div>
-                </div>
-            `;
-        });
-    }
+                `;
+            });
+        }
 
-    const piketContainer = document.getElementById('piket-list');
-    if (piketContainer && jadwalPiket[day]) {
-        piketContainer.innerHTML = '';
-        jadwalPiket[day].forEach((nama, idx) => {
-            piketContainer.innerHTML += `
-                <div class="p-3 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between">
-                    <span class="text-xs font-medium text-slate-300">${idx + 1}. ${nama}</span>
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-                </div>
-            `;
-        });
+        const piketContainer = document.getElementById('piket-list');
+        if (piketContainer && jadwalPiket[day]) {
+            piketContainer.innerHTML = '';
+            jadwalPiket[day].forEach((nama, idx) => {
+                piketContainer.innerHTML += `
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-300">${idx + 1}. ${nama}</span>
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                `;
+            });
+        }
     }
     if (window.lucide) lucide.createIcons();
 }
@@ -246,46 +271,77 @@ function filterStudents() {
     renderStudents(filtered);
 }
 
-// RENDER GALERI DARI FILE LOKAL
+// AMBIL DATA GALERI DARI DATABASE SUPABASE (MENDUKUNG FOTO & VIDEO)
 async function renderGallery() {
     const container = document.getElementById('gallery-grid');
     if (!container) return;
 
+    if (!supabaseClient) {
+        container.innerHTML = '<p class="text-slate-500 text-sm col-span-full text-center py-8">Gagal terhubung ke Supabase SDK.</p>';
+        return;
+    }
+
     try {
-        const response = await fetch(`./photos.json?t=${Date.now()}`);
-        const moments = await response.json();
+        const { data: moments, error } = await supabaseClient
+            .from('gallery')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
 
         container.innerHTML = '';
         if (!moments || moments.length === 0) {
-            container.innerHTML = '<p class="text-slate-500 text-sm col-span-full text-center py-8">Belum ada foto momen di galeri.</p>';
+            container.innerHTML = '<p class="text-slate-500 text-sm col-span-full text-center py-8">Belum ada foto/video momen di galeri.</p>';
             return;
         }
 
-        moments.forEach(photo => {
+        moments.forEach(media => {
+            // Deteksi jenis berkas berdasarkan ekstensi tautan (Foto / Video)
+            const isVideo = media.url.match(/\.(mp4|webm|ogg|mov|mkv)(\?.*)?$/i);
+
+            let mediaHTML = '';
+            if (isVideo) {
+                mediaHTML = `
+                    <video controls class="w-full h-full object-cover">
+                        <source src="${media.url}">
+                        Browser Anda tidak mendukung tag video.
+                    </video>
+                `;
+            } else {
+                mediaHTML = `
+                    <img src="${media.url}" alt="${media.caption}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer" onclick="openPreview('${media.url}', '${media.caption}', false)">
+                `;
+            }
+
             container.innerHTML += `
                 <div class="glass-card rounded-2xl overflow-hidden border border-white/10 group relative hover:border-blue-500/50 transition-all">
-                    <div class="aspect-video w-full overflow-hidden relative bg-slate-800">
-                        <img src="${photo.url}" alt="${photo.caption}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer" onclick="openPreview('${photo.url}', '${photo.caption}')">
+                    <div class="aspect-video w-full overflow-hidden relative bg-slate-800 flex items-center justify-center">
+                        ${mediaHTML}
                     </div>
                     <div class="p-4">
-                        <p class="text-sm font-semibold text-white truncate">${photo.caption}</p>
+                        <p class="text-sm font-semibold text-white truncate">${media.caption}</p>
                     </div>
                 </div>
             `;
         });
         if (window.lucide) lucide.createIcons();
     } catch (err) {
-        container.innerHTML = '<p class="text-slate-500 text-sm col-span-full text-center py-8">Belum ada foto momen di galeri.</p>';
+        console.error('Error fetching gallery:', err);
+        container.innerHTML = '<p class="text-slate-500 text-sm col-span-full text-center py-8">Gagal memuat galeri dari Supabase.</p>';
     }
 }
 
-// MODAL PREVIEW FOTO
-function openPreview(url, caption) {
+// MODAL PREVIEW FOTO/VIDEO
+function openPreview(url, caption, isVideo = false) {
     const modal = document.getElementById('preview-modal');
-    const img = document.getElementById('preview-image');
+    const content = document.getElementById('preview-content');
     const cap = document.getElementById('preview-caption');
-    if (modal && img && cap) {
-        img.src = url;
+    if (modal && content && cap) {
+        if (isVideo) {
+            content.innerHTML = `<video controls autoplay class="w-full max-h-[80vh] rounded-2xl shadow-2xl"><source src="${url}"></video>`;
+        } else {
+            content.innerHTML = `<img src="${url}" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl" alt="Preview">`;
+        }
         cap.innerText = caption;
         modal.classList.remove('hidden');
     }
@@ -293,7 +349,9 @@ function openPreview(url, caption) {
 
 function closePreviewModal() {
     const modal = document.getElementById('preview-modal');
+    const content = document.getElementById('preview-content');
     if (modal) modal.classList.add('hidden');
+    if (content) content.innerHTML = '';
 }
 
 // INISIALISASI HALAMAN
